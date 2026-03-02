@@ -1,9 +1,11 @@
 from rest_framework import viewsets, filters
+from rest_framework import generics
+from django.contrib.auth.models import User
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.permissions import IsAuthenticated
 
 from .models import Task
-from .serializers import TaskSerializer
+from .serializers import TaskSerializer, UserRegisterSerializer
 from .pagination import StandardResultsSetPagination
 
 class TaskViewSet(viewsets.ModelViewSet):
@@ -38,3 +40,11 @@ class TaskViewSet(viewsets.ModelViewSet):
         ao usuário que fez a requisição.
         """
         serializer.save(user=self.request.user)
+
+
+
+
+class RegisterUserView(generics.CreateAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserRegisterSerializer
+    permission_classes = []  # Permite cadastro sem login
