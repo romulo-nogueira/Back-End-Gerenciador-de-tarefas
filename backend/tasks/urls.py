@@ -1,6 +1,6 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import TaskViewSet
+from .views import TaskViewSet, RegisterUserView
 
 # Cria o roteador padrão do DRF
 router = DefaultRouter()
@@ -12,5 +12,6 @@ router.register('tasks', TaskViewSet, basename='task')
 urlpatterns = [
     # Inclui todas as rotas geradas automaticamente
     path('', include(router.urls)),
+    path('register/', RegisterUserView.as_view(), name='register'),
     
 ]
